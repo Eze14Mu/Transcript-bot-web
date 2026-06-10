@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transcriptify | Discord Bot Transcripts</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        :root {
+            --bg-color: #0f111a;
+            --card-bg: #161925;
+            --accent-color: #5865F2; /* Discord Blurple */
+            --accent-hover: #4752C4;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-color: #23273a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+        }
+
+        .logo i {
+            color: var(--accent-color);
+        }
+
+        .btn {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* Hero Section */
+        header {
+            padding: 80px 0 60px 0;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+            background: linear-gradient(45deg, #fff, var(--text-muted));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 60px 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1xl));
+            gap: 20px;
+        }
+
+        .feature-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            border-radius: 12px;
+            transition: transform 0.2s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Mockup / Preview Section */
+        .preview-section {
+            padding: 60px 0 100px 0;
+        }
+
+        .preview-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .discord-mockup {
+            background-color: #313338; /* Discord dark mode bg */
+            border-radius: 12px;
+            padding: 25px;
+            font-family: 'gg sans', 'Noto Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            border: 1px solid #232428;
+        }
+
+        .chat-message {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .chat-message:last-child {
+            margin-bottom: 0;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #5865F2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .avatar.user { background-color: #23a55a; }
+
+        .message-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .message-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .username {
+            font-weight: 600;
+            color: #f2f3f5;
+        }
+
+        .bot-tag {
+            background-color: #5865F2;
+            color: white;
+            font-size: 0.65rem;
+            padding: 2px 4px;
+            border-radius: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .timestamp {
+            color: #949ba4;
+            font-size: 0.75rem;
+        }
+
+        .text {
+            color: #dbdee1;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 40px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            header p { font-size: 1.1rem; }
+            .features { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <nav>
+            <div class="logo">
+                <i class="ph-bold ph-file-text"></i> Transcriptify
+            </div>
+            <a href="#" class="btn"><i class="ph-bold ph-plus"></i> Invite Bot</a>
+        </nav>
+
+        <header>
+            <h1>Beautiful Discord Transcripts,<br>Made Effortlessly.</h1>
+            <p>Save, archive, and view your Discord ticket logs and channel chats in a clean, HTML format that looks exactly like Discord.</p>
+            <a href="#" class="btn"><i class="ph-bold ph-discord-logo"></i> Add to Discord</a>
+        </header>
+
+        <section class="features">
+            <div class="feature-card">
+                <i class="ph-bold ph-lightning class= feature-icon"></i>
+                <h3>Lightning Fast</h3>
+                <p>Generate secure, HTML-ready transcripts of your channels or support tickets in seconds with a single command.</p>
+            </div>
+            <div class="feature-card">
+                <i class="ph-bold ph-palette class= feature-icon"></i>
+                <h3>1:1 Accurate Design</h3>
+                <p>Transcripts match Discord's native dark and light themes perfectly, keeping embeds, attachments, and emojis intact.</p>
+            </div>
+            <div class="feature-card">
+                <i class="ph-bold ph-shield-check class= feature-icon"></i>
+                <h3>Secure Hosting</h3>
+                <p>Choose to download logs directly as HTML files or host them securely on our encrypted cloud viewer dashboards.</p>
+            </div>
+        </section>
+
+        <section class="preview-section">
+            <div class="preview-title">
+                <h2>Pixel-Perfect Archiving</h2>
+                <p style="color: var(--text-muted); margin-top: 5px;">Here is an example of what your generated transcripts look like.</p>
+            </div>
+
+            <div class="discord-mockup">
+                <div class="chat-message">
+                    <div class="avatar user">A</div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="username">Alex Smith</span>
+                            <span class="timestamp">Today at 10:14 AM</span>
+                        </div>
+                        <div class="text">Hey team! Can I get a copy of our support ticket log for our records?</div>
+                    </div>
+                </div>
+
+                <div class="chat-message">
+                    <div class="avatar">T</div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="username">Transcriptify</span>
+                            <span class="bot-tag">BOT</span>
+                            <span class="timestamp">Today at 10:15 AM</span>
+                        </div>
+                        <div class="text">🔒 Ticket closed by staff. Generating transcript... Here is your permanent, secure log link: <a href="#" style="color: #00a8fc; text-decoration: none;">view-transcript.html</a></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 Transcriptify. This bot is not affiliated with Discord Inc.</p>
+        </footer>
+    </div>
+
+</body>
+</html>
